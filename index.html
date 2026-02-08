@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otaku E-sport Scrim</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header>
+        <h1>Otaku E-sport Scrim</h1>
+        <div id="auth-status">Chargement...</div>
+    </header>
+
+    <main>
+        <section class="card" id="auth-section">
+            <h2>Accès Joueurs</h2>
+            <input type="email" id="email" placeholder="Email">
+            <input type="password" id="password" placeholder="Mot de passe">
+            <input type="text" id="username" placeholder="Pseudo (Inscription uniquement)">
+            <input type="text" id="player_id" placeholder="ID Joueur (ex: #GY20G2Q)">
+            <div class="buttons">
+                <button onclick="handleLogin()" class="btn-main">Connexion</button>
+                <button onclick="handleSignup()" class="btn-alt">Inscription</button>
+                <button id="logout-btn" onclick="handleLogout()" class="btn-logout" style="display:none;">
+        🚪 Déconnexion
+    </button>
+            </div>
+        </section>
+
+        <section class="card" id="game-section" style="display:none;">
+            <h2 id="welcome-msg">Matchmaking 3v3 (en RANDOM)</h2>
+            <button onclick="createNewRoom()" class="btn-room">➕ CRÉER UNE SALLE</button>
+            <div id="room-list"></div>
+        </section>
+
+        <section class="card">
+            <h2>Classement des Joueurs</h2>
+            <div id="leaderboard"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
